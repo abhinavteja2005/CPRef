@@ -102,9 +102,27 @@ vector<int> divisors(int n) {
     return res;
 }
 
+bool has_cycle(vector<vector<int>>& graph) {
+    int n = graph.size();
+    vector<int> color(n, 0);
+
+    auto dfs = [&](auto&& self, int u) -> bool {
+        color[u] = 1;
+        for (int v : graph[u]) {
+            if (color[v] == 1) return true;
+            if (color[v] == 0 && self(self, v)) return true;
+        }
+        color[u] = 2;
+        return false;
+    };
+
+    for (int i = 0; i < n; i++)
+        if (color[i] == 0 && dfs(dfs, i)) return true;
+    return false;
+}
 
 void solve(){
-
+    
 }
 
 signed main(){
